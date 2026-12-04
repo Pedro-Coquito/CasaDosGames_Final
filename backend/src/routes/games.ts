@@ -1,12 +1,5 @@
 import type { FastifyPluginAsync } from 'fastify'
-import {
-  createGame,
-  deleteGame,
-  getGame,
-  listGames,
-  updateGame,
-  validateGameInput,
-} from '../data/games.ts'
+import { createGame, deleteGame, getGame, listGames, updateGame, validateGameInput } from '../data/games.ts'
 
 function parseId(value: string): number | undefined {
   if (!/^\d+$/.test(value)) return undefined
