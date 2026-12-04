@@ -1,0 +1,54 @@
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0 8%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  container-type: size;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.title {
+  color: #ffffff;
+  font-size: clamp(6px, 13cqh, 28px);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.genre {
+  color: #d4d4d8;
+  font-size: clamp(5px, 8cqh, 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.initials {
+  display: none;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: clamp(10px, 40cqh, 20px);
+  letter-spacing: 0.04em;
+}
+
+/* Miniaturas (por exemplo, na Home): título não caberia legível, então mostra as iniciais. */
+@container (max-height: 80px) {
+  .title,
+  .genre {
+    display: none;
+  }
+
+  .initials {
+    display: block;
+  }
+}

@@ -1,0 +1,83 @@
+# Roda a cada push e pull request. Dois jobs:
+# 1. qualidade: lint, tipos, formatação, testes (sem banco) com cobertura e build do frontend.
+# 2. integracao: sobe MySQL e MongoDB reais, roda os testes de integração e o script de evidências.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  qualidade:
+    name: Lint, tipos, testes e build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run test:coverage
+      - run: npm run build
+
+  integracao:
+    name: Integração com MySQL e MongoDB reais
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: casa_dos_games
+      MONGO_URL: mongodb://127.0.0.1:27017
+      MONGO_DB: casa_dos_games
+      JWT_SECRET: segredo-usado-somente-no-ci-com-mais-de-32-caracteres
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:integration
+      - run: npm run db:setup
+      - name: Sobe a API
+        run: |
+          npm run server > api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3333/health && exit 0
+            sleep 1
+          done
+          cat api.log
+          exit 1
+      - run: npm run evidencias
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidencias-api
+          path: |
+            docs/evidencias/*.md
+            api.log

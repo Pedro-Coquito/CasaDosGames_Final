@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.env
+.env.local
+*.log
+
+# Guias internos do grupo; não fazem parte da entrega
+GUIA_DE_EXECUCAO_E_ENTREGA.pdf
+GUIA_DE_APRESENTACAO.pdf
