@@ -11,6 +11,39 @@ Alunos: Matheus Soares, Pedro Cavalcanti Coquito, Yan Mendonça.
 
 > **Para rodar o projeto, siga o [COMO_RODAR.md](COMO_RODAR.md).** Ele lista o que instalar e usa os scripts `1-instalar.bat` a `5-rodar-testes.bat`. Este README é a documentação técnica.
 
+## Como Executar a Aplicação
+
+Siga o passo a passo abaixo para clonar e rodar o projeto localmente em seu ambiente de desenvolvimento.
+
+# 1. Clonar o repositório
+
+Abra o seu terminal e execute o comando abaixo para clonar o projeto:
+
+```
+git clone https://github.com/matheus-soares-simao/CasaDosGames.git
+```
+
+# 2. Acessar a pasta do projeto
+
+Navegue até o diretório recém-criado:
+
+```
+cd CasaDosGames_Final
+```
+
+# 3. Instalar as dependências
+
+Instale todas as dependências necessárias listadas no projeto:
+```
+# Usando npm
+npm install
+
+# Ou se preferir usar yarn
+yarn install
+```
+
+
+
 ## O que mudou nesta entrega (N2)
 
 | Antes | Agora |
